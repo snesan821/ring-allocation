@@ -1,0 +1,824 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=0.9in,vmargin=0.65in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\definecolor{tealink}{HTML}{006D72}
+\definecolor{ochre}{HTML}{A74316}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\gap}{Gap}
+\DeclareMathOperator{\osc}{osc}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\title{The square-root gap for greedy allocation on a cycle}
+\author{Sri Nesan}
+\date{27 December 2026}
+\hypersetup{pdfauthor={Sri Nesan},pdftitle={The square-root gap for greedy allocation on a cycle}}
+\begin{document}
+\vspace*{-4.5em}
+{\let\newpage\relax\maketitle}
+\vspace*{-1.5em}
+\begin{abstract}
+Each job on a ring of $n$ servers goes to the less loaded end of a uniformly random edge. We prove that the expected squared gap between the largest and smallest loads is at most $Cn$ in equilibrium and at every fixed time from equal loads. This answers both parts of Okechukwu's Problem~9.1. The key estimate is a uniform moment slightly above two for a neighbouring load difference. We prove it by showing how a large drop affects the slopes in the next interval. A separate result quantifies the failure of the bound for unequal edge rates.
+\end{abstract}
+
+\section{The question}
+
+Number the $n\ge3$ vertices of $C_n$ cyclically. Each job independently draws a uniform edge and adds one to the smaller integer load, with a fresh fair coin deciding ties. Write $X^{[k]}$ for the profile after $k$ jobs and $X_t$ for the profile at time $t$ with independent rate-one Poisson clocks on the edges. Write $G(x)=\gap(x)=\max_i x_i-\min_i x_i$. Normalization identifies profiles differing by a common integer. Subscript $0$ means equal initial loads.
+
+\medskip
+\noindent Okechukwu \cite[p.~26]{local} asks the following, with these conventions \cite[pp.~1, 4--5]{local}.
+\begin{quote}
+\emph{Problem 9.1} (Greedy cycle upper bound). Does greedy allocation on $C_n$, started from the flat profile, satisfy
+\[
+ \sup_{t\ge0}\E\,\gap(X_t)=O(\sqrt n)?
+\]
+Does every invariant law of the normalized process satisfy the corresponding stationary bound? A stationary estimate alone does not imply the uniform transient estimate without an additional convergence argument.
+\end{quote}
+
+\begin{theorem}\label{main}
+There is a unique invariant probability $\pi$ on normalized profiles. There is an absolute constant $C$ such that for every $n\ge3$,
+\[
+ \max\left\{\sup_{k\ge0}\E_0 G(X^{[k]})^2,\quad
+             \sup_{t\ge0}\E_0 G(X_t)^2,\quad
+             \E_\pi G^2\right\}
+ \le C n .
+\]
+\end{theorem}
+
+Both answers are yes by Cauchy's inequality. We pass from equilibrium to every fixed count by coupling two starts in \eqref{sand}. This avoids any issue with periodicity. The supremum is outside the expectation throughout.
+
+\paragraph{Earlier bounds.}
+The order $\sqrt n$ was already conjectured, see \cite[p.~2]{bf} and \cite[pp.~26:2, 26:6]{osz}. The bound $O(n\log n)$ of Peres, Talwar and Wieder, cited there, was improved to $2n$ in equilibrium by Olesker-Taylor, Sauerwald and Zanetti \cite[Corollary 1.9]{osz}, in a synchronous model with the same load differences. Okechukwu \cite[Theorems 1.1 and 1.2]{local} proves the lower bound $c\min(\sqrt n,t^{1/4})$ in expectation and with probability at least $1/8$ for $t\ge1/n$, also with $t=k/n$ at positive counts. It holds from every start independent of future randomness. Thus the expected gap has order $\sqrt n$ in equilibrium and from flat at $t\ge n^2$ or $k\ge n^3$.
+
+His $O(\sqrt n\log n)$ upper bound up to polynomial horizons uses a smoothed threshold \cite[Corollary 8.3]{local}. His $O(\log^2 n)$ bound at all counts uses loads elsewhere in a tree of intervals \cite[Theorem 4.1]{global}. Greedy sees only the two endpoints.
+
+\newpage
+\section*{The argument on one page}
+\noindent
+The slope $g_i=x_i-x_{i+1}$ measures a drop across one edge. In equilibrium $\E|g_i|=1-1/n$. Adding absolute values along a path gives only a linear bound for the gap. We will use the slopes twice, first to measure how long one job can influence a small region and then to control the last few edges of a path.
+
+\paragraph{Follow one extra job (Sections 2--5).}
+An edge and a tie bit form a mark. Couple two copies differing by one job using the same marks. The extra unit moves, but stays a single unit. Okechukwu's representation \cite[Sections 2--3]{local} describes its motion by repeatedly averaging over marks that choose the same server. On a ring each such set is an interval. A boundary slows this averaging as long as the marks on its two sides choose different servers. A large slope can make this wait long. Counting waits bounds fluctuations of the loads, which in turn limit large slopes through a coupling of two stationary copies. This gives $\Pro(|g_i|>K)\le C(1+\log K)/K^2$. The resulting estimate for the mean wait still diverges.
+
+\begin{center}
+\begin{tikzpicture}[x=.76cm,y=.245cm,font=\small]
+\foreach \h in {0,4,8,12}{
+ \draw[black!15] (0,\h)--(8,\h);
+ \node[left,black!70] at (0,\h) {\scriptsize \h};
+}
+\node[anchor=west] at (-.45,14.5) {\textbf{Loads} $x_i$};
+\draw[ochre,dashed,thick] (0,9.66667)--(8,1.66667);
+\draw[tealink,very thick] (0,12)--(1,11)--(2,8)--(3,8)--(4,5)--(5,3)--(6,2)--(7,2)--(8,0);
+\foreach \i/\v in {0/12,1/11,2/8,3/8,4/5,5/3,6/2,7/2,8/0}
+ \fill[tealink] (\i,\v) circle (2pt);
+\draw[ochre,dashed,thick] (4.8,10.5)--(5.6,10.5) node[right,ochre] {fit, $\alpha=1$};
+\begin{scope}[xshift=8.2cm,y=.71cm]
+\node[anchor=west] at (-.45,5) {\textbf{Drops} $g_i$};
+\draw[black!45] (0,0)--(8,0);
+\foreach \i/\v in {0/1,1/3,2/0,3/3,4/2,5/1,6/0,7/2}{
+ \fill[tealink!85] (\i+.17,0) rectangle (\i+.83,\v);
+ \node[above] at (\i+.5,\v) {\scriptsize $\v$};
+}
+\foreach \i in {2,6} \draw[ochre,very thick] (\i+.17,0)--(\i+.83,0);
+\draw[thin] (0,-.2)--(0,-.45)--(3.9,-.45)--(3.9,-.2);
+\draw[thin] (4.1,-.2)--(4.1,-.45)--(8,-.45)--(8,-.2);
+\node at (2,-.94) {$S_4=7$};
+\node at (6,-.94) {$S'_4=5$};
+\draw[thin] (0,3.8)--(0,4.05)--(8,4.05)--(8,3.8);
+\node[fill=white,inner sep=1.5pt] at (4,4.05) {$S_8=12$};
+\end{scope}
+\end{tikzpicture}
+
+\parbox{.96\linewidth}{\small\textbf{Figure 1.} One stretch of nine servers. The dashed line is the least-squares fit when each drop is limited to one. A flat edge contributes zero to a block sum. The two sums add on doubling. The fitted values here are $29/3-i$ for $0\le i\le8$.}
+\end{center}
+
+\paragraph{Count the small slopes (Section 6).}
+A very steep descent rarely lies near a steep ascent. A fit with a limit on downward slope detects a large drop and remains high long enough to test it. A second fit on a wider interval controls the signs of neighbouring slopes. A test on integer differences then bounds how many of them can be small. Thus a block with unusually large $S_R=\sum_{0\le i<R}|g_i|$ is rarely followed by a block with very little mass. For $q$ just below two, $(a+b)^q$ exceeds $a^q+b^q$ by a definite fraction when $a,b$ are comparable. Repeated doubling exploits this gain for excesses above a threshold. After order $\log K$ doublings it saves a power of $K$, enough for $\E|g_i|^{2+\sigma}\le C$ with $\sigma>0$.
+
+\paragraph{Return to loads (Sections 7--8).}
+Now waits have a moment above one in physical units. We can bound their total even on a short arc chosen after seeing the path. This controls differences between nearby columns of the averaging product. Compare each interval average to its parent's average, halving down to blocks of length about $n^\nu$. The costs of the levels sum to $O(\sqrt n)$. Inside a final block the cost is at most $O(n^{\nu+1/(2+\sigma)})$ in mean square norm. We can choose $0<\nu<1/2-1/(2+\sigma)$.
+\paragraph{Why the strict gain matters twice.}
+At exponent two, the waiting estimate would give a harmonic sum. The maximum slope could also cost the entire $\sqrt n$ budget before we multiply by the final block length. A single improvement, however small, resolves both problems.
+
+\paragraph{Letters.}
+In Sections 2--8 the symbols $n,N,Z,G,g_i,s_i,r_i$ and $L(t)$ keep their meaning. Other letters are reused. In particular $A,B,D,M,U,V$ and $W$ are defined afresh in later sections.
+\newpage
+
+\section{Equilibrium and the wait at a boundary}
+
+Write
+\[
+ g_i=x_i-x_{i+1},\qquad s_i=\operatorname{sign}(g_i),\qquad
+ Z=x-\bar x\one,\qquad Q=\|Z\|^2,
+\]
+where the norm is Euclidean. The transition operator $P$ for one job assigns it to $i$ with probability $r_i/n$, where $r_i=1+(s_{i-1}-s_i)/2$. The change in $Q$ is $2Z_i+1-1/n$. Hence
+\begin{equation}\label{drift}
+ n(P-I)Q=n-1-\sum_i|g_i|.
+\end{equation}
+
+\paragraph{Existence and moments.}
+We have $\sum_i|g_i|\ge2G\ge2\sqrt{Q/n}$. The function $W=\sqrt{1+Q}$ changes by at most one, by the triangle inequality applied to $(1,Z)$. Concavity and \eqref{drift} give
+\[
+ n(P-I)W\le\frac{n-1}{2W}-\frac{\sqrt Q}{W\sqrt n}.
+\]
+For fixed $n$ the drift is bounded above by a negative constant off a finite set of normalized states. Taylor's formula for a jump of size at most one gives $P e^{aW}\le(1-b)e^{aW}+C_n$ with $a,b>0$ depending on $n$. Indeed after factoring out $e^{aW}$ the error after the linear term is at most $a^2e^a/2$. Ces\`aro averages from flat are tight by iteration. On the countable state space a convergent subsequence gives an invariant law by telescoping, with finite exponential moment by Fatou's lemma.
+
+Every state can reach flat by successively raising a global minimum. Thus every invariant probability charges flat. Scale two invariant laws to agree there and let $v$ be their signed difference. Since $|v|=|vP|\le |v|P$ and the total masses agree, $|v|$ is invariant. It vanishes at flat, so $v=0$, and the original probabilities agree. The continuous clock has the same invariant laws by Poisson averaging in one direction and differentiation at zero on bounded test functions in the other. We use no convergence of the laws at successive counts. In particular the phase given by the total modulo $n$ causes no problem.
+
+By symmetry and \eqref{drift},
+\begin{equation}\label{first}
+ \E_\pi Z_i=\E_\pi s_i=0,\qquad \E_\pi |g_i|=1-1/n.
+\end{equation}
+We will also need $\E_\pi W^4\le C n^6$. Indeed $n(P-I)W\le Cn/W-1/(2\sqrt n)$, by separating $W\ge2$ from $W<2$. Expanding $W^5$ over one jump gives $n(P-I)W^5\le5W^4 n(P-I)W+CnW^3$. Integration and H\"older's inequality yield $\E_\pi W^4\le C n^{3/2}(\E_\pi W^4)^{3/4}$.
+
+\paragraph{Comparison with flat.}
+A fixed edge and tie bit preserve the coordinatewise order. Where the two loads being compared across copies are equal, a job won there in the lower copy is also won there in the upper one. Elsewhere a unit increase cannot reverse an integer inequality. The update commutes with common translations. Put flat between a stationary sample translated by minus its maximum and the same sample translated by minus its minimum. Use common marks in all copies. At every count $k$,
+\begin{equation}\label{sand}
+ G(X^{[k]}_{\rm flat})\le G(X^{[k]}_{\pi})+G(X^{[0]}_{\pi}).
+\end{equation}
+Thus it suffices to estimate the stationary second moment.
+
+\paragraph{The unknown constant.}
+In the rest of the proof $C$ can change from line to line and is absolute unless subscripted. Write $L(t)=1+\log(1+t)$. Set
+\[
+ T(K)=\E_\pi[|g_i|\,;\ |g_i|>K],\qquad
+ A=\max\left\{1,\ \sup_{K\ge1}\frac{K T(K)}{L(K)}\right\}.
+\]
+This is finite for each $n$. We retain its dependence explicitly until Section~\ref{tails}.
+
+Order the $N=2n$ marks by edge $(i,i+1)$, with the bit favouring $i$ first. Marks selecting the same vertex form a \emph{cell}, an interval of at most four consecutive marks, possibly across the seam. Call the boundary between two consecutive marks \emph{internal} if they are in the same cell.
+
+\begin{lemma}\label{miss}
+In $m+1$ consecutive stationary states before jobs, the probability that a given boundary is never internal is at most
+\[
+ C A\,\frac{L(m/n)}{1+m/n}.
+\]
+\end{lemma}
+\begin{proof}
+Inside an edge the boundary is internal whenever the loads differ. A job on a tied edge breaks the tie, so the probability of a miss is at most $(1-1/n)^m$. Between edges meeting at $i$, the boundary is internal when
+\[
+ D_i=(X_i-X_{i-1})_+ + (X_i-X_{i+1})_+
+\]
+is zero. Until zero, its drift is nonpositive and its conditional squared increment is at least $1/n$ in expectation. With both neighbours lower the centre gets no job. With just one lower, the other can be higher or tied. In the first case the centre increases $D_i$ by one with probability $1/n$, in the second by two with probability $1/(2n)$. The lower neighbour decreases it by one with probability at least $1/n$.
+
+From $D_i=d$ the chance of missing zero through $m$ jobs, $b=m/n\ge1$, is at most $Cd/\sqrt b$. For $0<d<B=\lceil\sqrt b\rceil$, stop on reaching zero or at least $B$. Until the stop, $D_i(2B+4-D_i)$ has drift at most $-1/n$ and stays nonnegative even at overshoot. Stopping first at a bounded count and then passing to the limit bounds the expected exit count by $n(2B+4)d$. The upper exit probability is at most $d/B$ by the drift of $D_i$. Markov's inequality proves the assertion. For $d\ge B$ it is immediate.
+
+Let $p_m$ denote the stationary miss probability. At $\lfloor m/2\rfloor$, if $D_i\le\varepsilon\sqrt b$, the conditional chance of surviving the rest is at most $C\varepsilon$. Otherwise one incident absolute slope exceeds $K=\varepsilon\sqrt b/2$. Its probability is at most $T(K)/K$ when $K\ge1$. Enlarging constants for bounded $b$ gives
+\[
+ p_m\le C\varepsilon p_{\lfloor m/2\rfloor}
+       +C_\varepsilon A\, L(b)/(1+b) \qquad (m\ge2n).
+\]
+Choose $3C\varepsilon<1/2$ and induct on $m$. The ratio of the two denominators is at most three.
+\end{proof}
+
+\section{A deterministic estimate on the circle of marks}\label{products}
+
+Fix a list of $k$ profiles in any order. Let $P_s$ average over each cell at state $s$ and put $B=P_0\cdots P_{k-1}$, acting on rows. These are doubly stochastic matrices and each factor is a symmetric projection. The empty product is the identity. At boundary $i$ (from mark $i$ to its successor), set $a_{0i}=0$. After projection $s$, reset $a_{s+1,i}$ to zero if the boundary is internal and otherwise set it to $a_{si}+1$. Define
+\[
+ H=\sum_{s=0}^{k-1}\sum_i(1+a_{si}).
+\]
+This quantity is determined by the list alone. Its value on the whole list dominates the sum of its values on consecutive pieces started with fresh counters. Write $H^\leftarrow$ for the cost of the reversed list.
+
+\begin{lemma}\label{wait}
+For $k$ successive stationary profiles and $t=k/n$,
+\[
+ \max\{\E H,\E H^\leftarrow\}\le C Nk n A L(t)^2.
+\]
+\end{lemma}
+\begin{proof}
+An age at least $j\ge1$ requires $j$ consecutive misses. Read in either direction this is the same condition on a window of $j$ states. Apply Lemma~\ref{miss} and sum over $1\le j\le k$. Bound each logarithm by $L(t)$ and use
+$\sum_{j=1}^k(1+(j-1)/n)^{-1}\le1+n\log(1+t)$. Reversal of the dynamics is unnecessary.
+\end{proof}
+
+For a probability row $f$ write
+\[
+ e(f)=\sum_i(f_i-1/N)^2,\qquad d_i(f)=|f_{i+1}-f_i|,\qquad U(f)=\sum_i d_i(f).
+\]
+Write $\delta_j$ for a point mass and $F(B)=\sum_j e(\delta_j B)$.
+\begin{proposition}\label{decay}
+For every list and every real $D\ge1$,
+\begin{equation}\label{forward}
+ k^2 F(B)\le 32 N(k^2/D+k)+2048 D H.
+\end{equation}
+\end{proposition}
+\subsection{Paying for a difference}
+
+Consider one projection, with $f'$ the new row, $d_i=d_i(f)$ and $d_i'=d_i(f')$. Put $q_i=d_i^2$ at an internal boundary and zero elsewhere. At a surviving boundary put $c_i=(d_i-d_i')_+$ and set $c_i=0$ elsewhere. Then
+\begin{equation}\label{cancel}
+ \sum_i q_i\le4(e(f)-e(f')),\qquad
+ \sum_i c_i\le U(f)-U(f').
+\end{equation}
+For the first inequality subtract the cell mean from each endpoint. Each squared difference is at most twice the sum of the two squared deviations. The sum of all squared deviations is the energy loss by orthogonality.
+
+For the second inequality let $p_i=(d_i'-d_i)_+$ on surviving boundaries. This increase is at most the sum of the absolute movements of the two endpoints. In a cell the sum of the movements of the two end marks is at most the variation along its internal boundaries. Indeed the piecewise linear interpolation along the cell visits the mean somewhere between its ends. A singleton costs zero. Summing gives $\sum p_i\le\sum_{\rm internal}d_i$, so the total variation loss $\sum_{\rm internal}d_i+\sum c_i-\sum p_i$ pays for all the $c_i$. This also proves monotonicity of both $e$ and $U$.
+
+\begin{lemma}\label{charge}
+Let $f_s$ be the row before projection $s$, starting from any probability row $f_0$. Take arbitrary weights $0\le z_{si}\le1$, allowed to depend on the whole list. For any $\ell,b>0$,
+\begin{align}
+ \ell\sum_{s,i} z_{si}d_i(f_s)\ \le\ &\ell b\,U(f_0)+\frac{\ell^2}{64}e(f_0)\notag\\
+ &+\sum_{s,i}\big(128+(\ell/b)d_i(f_s)\big)z_{si}(1+a_{si}).\label{chargeeq}
+\end{align}
+\end{lemma}
+\begin{proof}
+At a fixed boundary keep an additional number $w$, initially zero. Suppress $s,i$ on the right. If $a+1\le b$, add $z$ to $w$ to give $\widehat w$. Otherwise put $\widehat w=w$. Reset $w'$ to zero on an internal boundary and take $w'=\widehat w$ elsewhere. Thus $0\le w\le a$ and $0\le w,\widehat w\le b$.
+
+Use $\Phi(w,d)=\ell wd-64w^2$. Adding the weight costs at most
+\[
+ \ell zd+\Phi(w,d)\le \Phi(\widehat w,d)
+        +128z(1+a)+(\ell/b)zd(1+a).
+\]
+Indeed when $a+1\le b$ the square increases by $2wz+z^2\le(2a+1)z$. Otherwise the last term alone pays for $\ell zd$. At an internal boundary $\Phi(\widehat w,d)\le\ell^2 d^2/256$ by completing the square. At a surviving one, $d\le d'+c$ gives $\Phi(\widehat w,d)\le\Phi(w',d')+\ell b c$.
+
+Sum over all boundaries and steps, using \eqref{cancel}. The internal costs sum to at most $\ell^2(e(f_0)-e(f_k))/64$. The final sum of potentials is at most $\ell^2 e(f_k)/64$ since $\sum d_i(f_k)^2\le4e(f_k)$ by subtracting $1/N$. This pays even for a weight which never reaches an internal boundary.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{decay}]
+Split the list into two pieces of lengths $u=\lfloor k/2\rfloor$ and $v=k-u$, with products $B_1,B_2$ and fresh waiting costs $H_1,H_2$. We have $H_1+H_2\le H$. We apply Lemma~\ref{charge} to the second piece with $\ell=v$.
+
+\emph{Summing the rows.}
+For $1\le R\le N$ an integer put
+\[
+ z_i(f)=\sum_{h=0}^{R-1} f_{i-h},\qquad
+ M(f)=e(f)-(1/R-1/N).
+\]
+For $0\le h<R$, $f_j\le f_{j+h}+\sum_{l=0}^{R-1}d_{j+l}(f)$. Average over $h$, multiply by $f_j$ and sum over $j$. The average of the first term is at most $1/R$ and reindexing the others gives $M(f)\le\sum_i z_i(f)d_i(f)$. Over all point-mass starts at the beginning of the full list, the weights at a given mark sum to $R$ by the column sums. The $d_i$ at that mark sum to at most two for the same reason.
+
+Take $R=\min(N,\lceil D\rceil)$, so $1/R-1/N\le1/D$ and $R\le2D$. For $k\ge2$ set $b=v/D$. By monotonicity of $e$, the sum of $z_i d_i$ at each step is at least $M$ of the final row. Sum \eqref{chargeeq} over rows, using $U\le2$, $\sum_{\rm rows}z_i d_i\le2$ and $128R+2D\le258D$. We obtain
+\[
+ v^2 F(B)\le (v^2/64)F(B_1)+ N(3v^2/D+2v)+258D H_2 .
+\]
+Multiply by four. The first term is then at most $u^2 F(B_1)/4$. Substitute \eqref{forward} for the shorter list and use $H_1+H_2\le H$ to conclude. For $k\le1$, use $F\le N$.
+\end{proof}
+
+\begin{corollary}\label{average}
+For a product $B$ from $k$ successive stationary states and $t=k/n$,
+\begin{equation}\label{trace}
+ \E F(B)/N \le C\sqrt A\,L(t)/\sqrt{1+t}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For $t\ge1$, \eqref{forward} and Lemma~\ref{wait} give the bound $C(1/D+1/k+D A L(t)^2/t)$. Take $D=\sqrt{t/A}/L(t)$ when this is at least one. Otherwise use $F\le N$, which also handles $t<1$.
+\end{proof}
+
+\section{Fluctuations after a fixed number of jobs}\label{fluc}
+
+\paragraph{A single extra job.}
+Add one job at a specified vertex. With shared marks, order and total mass show that the difference between the two profiles remains a unit vector. Its location is the tag. We recall how the mark construction of \cite{local} describes this location.
+
+Fix the starting profile $x$ of the base chain and condition on its next $k$ selected vertices. Its used marks are now independent and uniform in the successive cells of the selected vertices, since each specified path restricts the marks to a Cartesian product of those cells. Let $B$ be the product of the $k$ projections just before those jobs and let $S$ be the final $N$ by $n$ incidence matrix, with $S_{ij}=1$ if mark $i$ then chooses vertex $j$, and zero otherwise.
+
+If the initial tag is at the vertex chosen by mark $i$ in $x$, its conditional final law is row $i$ of $BS$. To see this, keep a mark representing the tag and resample it uniformly in its cell before each step. When a different vertex receives the base job, the location represented by this mark is unchanged. Indeed raising a vertex can change only choices formerly going there. When the tag's vertex is chosen, the profile just after the base job is the one in the perturbed copy just before its job. The actual mark, uniform in the old cell, chooses the new tag location in this profile. The resampled mark has precisely this law. At the last step apply $S$. This argument never samples from an empty cell.
+
+\paragraph{Centering.}
+Reveal the marks in order for a horizon of $m$ jobs, starting at a known profile. Use the Doob martingale of the terminal centered vector $Z$. If the current state is $x$ and there are $k$ further jobs \emph{after} the job under consideration, its possible new conditional means are
+\[
+ P^k Z(x)+\E_x (BS)_{i,\cdot}-\one/n,\qquad 1\le i\le N.
+\]
+The base path for $B,S$ starts at $x$, omitting the job under consideration. With $\mathcal J$ the $N$ by $N$ matrix of entries $1/N$, subtracting the average over $i$ gives the increments as the rows of
+\begin{equation}\label{jumps}
+ \E_x[(B-\mathcal J)S].
+\end{equation}
+Indeed $\mathcal J B=\mathcal J$. A uniform final mark weights a vertex by the size of its final cell. In general this differs from the uniform law on vertices. Each coordinate increment has absolute value at most one since it is the difference of two probabilities.
+
+\begin{lemma}\label{fluct}
+Start in equilibrium and set
+\[
+ V_m=\frac1n\E\|Z^{[m]}-P^m Z(X^{[0]})\|^2.
+\]
+Then for all $m$,
+\begin{equation}\label{variance}
+ V_m\le C\sqrt A\sqrt{1+m/n}\,L(m/n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Cauchy's inequality for summing within each cell costs at most four. By Jensen's inequality in \eqref{jumps}, the sum of the coordinate variances of the next increment given $x$ is at most $4\E_x F(B)/N$. Use orthogonality of increments, stationarity and \eqref{trace} to get
+\[
+ V_m\le\frac4n\sum_{k<m}\E F(B_k)/N
+ \le C\sqrt A\sqrt{1+m/n}\,L(m/n),
+\]
+where $B_k$ has $k$ factors.
+
+\end{proof}
+
+\paragraph{Allowing holds.}
+For the following coupling arguments use the kernel $P_0'=(I+P)/2$, independently holding with probability $1/2$ at each step. Write $\widetilde V_m$ for the quantity in Lemma~\ref{fluct} with this kernel. We claim
+\begin{equation}\label{lazy}
+ \widetilde V_m\le C\sqrt A\sqrt{1+m/n}\,L(m/n).
+\end{equation}
+In equilibrium,
+\[
+ \frac1n\E\|Z^{[h]}-Z^{[0]}\|^2
+ =-\frac{2}{n^2}\sum_{j<h}\E\langle Z^{[0]},r(X^{[j]})-\one\rangle\le h/n.
+\]
+The equality uses equal second moments at both ends. Each inner product equals $-\sum_i g_i(0)s_i(j)/2$, so \eqref{first} suffices. Conditional Jensen on one stationary trajectory now bounds $\E\|P^a Z-P^b Z\|^2/n$ by $|a-b|/n$. Condition on the number $M$ of actual jobs, binomial with parameters $m,1/2$. The average conditional variance is bounded by \eqref{variance}. The variance of the conditional means per vertex is at most $\E|M-M'|/(2n)\le\sqrt{m/2}/(2n)$ with $M'$ an independent copy. This proves \eqref{lazy}.
+
+\section{How large can one slope be?}\label{tails}
+
+\begin{proposition}\label{tailprop}
+The constant $A$ is bounded independently of $n$.
+\end{proposition}
+\begin{proof}
+Start two copies independently in equilibrium. At each step draw a common mark. If their choices agree, toss a fair coin to update both or neither. If they differ, toss a fair coin to update just one of the copies. Each marginal has the kernel with holds, even conditional on both starts. Use primes for the second copy and put
+\[
+ u_i=g_i-g_i',\qquad a_i=|s_i-s_i'|/2,\qquad W=Z-Z'.
+\]
+On choosing edge $i$, disagreement has probability $a_i$. For $u_i>0$ the two possible residual moves raise the first copy at $i+1$ or the second at $i$. Averaged over the coin, the change in $\|W\|^2$ is
+$W_{i+1}-W_i+1-1/n=-|u_i|+1-1/n$. The same expression holds when $u_i<0$. Common moves do nothing to $W$. Thus, by rotation symmetry and stationarity of the marginals,
+\begin{equation}\label{cov}
+ \frac1{2n}\sum_{j<m}\E\big[((|u_i(j)|-1)_++1/n)a_i(j)\big]
+ =\frac1n\E\langle Z_m,Z'_m\rangle\le\widetilde V_m.
+\end{equation}
+For the inequality, condition on both starts. The two conditional means depend on independent starts and have mean zero. The remaining inner product is bounded by Cauchy's inequality on the two residuals. In the equality we used $a_i>0$ only when $|u_i|\ge1$.
+
+We need a slope large at the beginning to remain large for a while. For $K\ge2$ write $f(x)=(x-K)_+$, $g=g_i$ and $p=\Pro(g>K/2)$. To control an upward change of $f$, fix the random threshold $b=\max(K,g(0))$ at the start. Then
+\[
+ (f(g(j))-f(g(0)))_+^2=(g(j)-b)_+^2 .
+\]
+At each step with slope increment $\xi$,
+\[
+ (g+\xi-b)_+^2\le(g-b)_+^2+2(g-b)_+\xi+\xi^2.
+\]
+The middle term has nonpositive conditional expectation. Indeed at a positive slope the higher endpoint gets a job with probability at most $1/n$ per ordinary job and the lower with probability at least $1/n$. The last term has conditional expectation at most $4/n$, since jumps are unit and only incident edges matter. When $g\le K/2$ even a unit rise cannot give a positive excess, so there we can omit the last term. Summing the drift from zero gives
+$\E(g(j)-b)_+^2\le4jp/n$. A positive excess requires $g(j)>K$. By Cauchy's inequality on this event and equality of the means at both times,
+\[
+ \E|f(g(j))-f(g(0))|\le4\sqrt{j/n}\,p .
+\]
+Since $\E f(g(0))s'_i(j)=0$ by the marginal property,
+\[
+ \E f(g)\le \E[f(g(j))(1-s'_i(j))]
+       + 4\sqrt{j/n}\,p.
+\]
+The product can be nonzero only for $g>K$ and $g_i'\le0$. There $1-s'_i=2a_i$ and $f(g)\le2(|u_i|-1)$. Also $f(g)\ge g/2$ above $4K$. Use reflection symmetry for the other sign and $p\le2T(K/2)/K$. Averaging over $j<m$, writing $t=m/n\ge1$, and using \eqref{cov} and \eqref{lazy}, we get
+\[
+ T(4K)\le C\sqrt A\, L(t)/\sqrt t+
+       C(\sqrt t/K)T(K/2).
+\]
+Choose $m=\lfloor cnK^2\rfloor$ for a sufficiently small absolute $c>0$. For $K$ above a constant depending only on $c$ we have $cK^2/2\le t\le cK^2$ and $L(t)\le2L(4K)$. Multiply by $4K/L(4K)$. The coefficient of $A$ in the second term is at most $8C\sqrt c$, which we make at most $1/2$. For smaller arguments use $T\le1$. Taking the supremum gives $A\le C_c\sqrt A+A/2$. Since $A$ was finite beforehand, the result follows.
+\end{proof}
+
+
+\section{High slopes on an interval}\label{high}
+
+We now improve the tail beyond exponent two. Throughout this section the chain is stationary. Put $\mathcal L=n(P-I)$ and let
+\[
+ S_R=\sum_{i=0}^{R-1}|g_i|,\qquad p_R(M)=\Pro(S_R\ge M).
+\]
+We also use translates of this sum. For the local argument take $M$ sufficiently large,
+\begin{equation}\label{regime}
+ 1\le R\le M^{1/1000},\qquad 100R\le n .
+\end{equation}
+All intervals below can be unwrapped on the cycle. A useful exception probability will be $O(M^{-7/2})$. The powers in \eqref{regime} are chosen for convenience. Even $R=2$ requires $M\ge 2^{1000}$ here.
+
+\begin{lemma}\label{coherence}
+Except with probability $O(M^{-7/2})$, the edges from $-16R$ to $16R$ do not contain both a slope at least $M^{0.99}$ and one at most $-M^{0.99}$.
+\end{lemma}
+\begin{proof}
+Look back $m=\lfloor nM^{1.85}\rfloor$ jobs from a stationary observation, writing $t=m/n$. For each slope the compensator per job is
+\[
+ (s_{i-1}-2s_i+s_{i+1})/(2n).
+\]
+The martingale after subtracting this compensator has jumps bounded by two, with conditional second moment at most $4/n$. With failure probability smaller than any fixed inverse power of $M$, all these martingales on the indicated interval stay within $M^{0.99}/8$ of zero over the window. Indeed for $0<\lambda\le1/2$, the conditional exponential moment of either signed jump is at most $\exp(4\lambda^2/n)$. Stop the exponential supermartingale at the first crossing of $u=M^{0.99}/8$ and use $\lambda=u/(8t)$ to get $2\exp(-u^2/(16t))$ per edge. Also, with failure probability $O(M^{-7/2})$, all the slopes there have size at most $M^{1.8}$ at both ends, by $p_1(x)\le C L(x)/x^2$ from Proposition~\ref{tailprop} (use threshold $x/2$).
+
+A final slope at least $M^{0.99}$ must have been positive throughout. After a last nonpositive value it would start at one and have nonpositive drift while positive. The same argument applies with signs reversed. If both extremes occur, the time averages $v_i$ of the pre-job signs have values $+1$ and $-1$ on two edges of the interval. Yet the compensator formula gives
+\[
+ |v_{i-1}-2v_i+v_{i+1}|\le C M^{1.8}/t .
+\]
+At the edge with value one both neighbouring drops are nonnegative, so each is at most this bound. Summing the second differences from there shows that any drop over at most $32R$ steps is $O(R^2M^{-0.05})=o(1)$, a contradiction.
+\end{proof}
+
+\subsection{A test for a large drop}
+
+A sum of absolute slopes is noisy even inside a long descending stretch. We use a smoother test. On an interval $I$ of vertices let $y$ minimize $\|x-y\|_I^2$ subject to
+$y_i-y_{i+1}\le\alpha$ on its internal edges, for a positive $\alpha$. Write $z=x-y$ on $I$, zero elsewhere, and $F_I=\|z\|^2$. This projection exists by compactness of bounded sublevel sets and is unique by strict convexity. The partial sum $w_i$ of $z$ from the left through $i$ is nonnegative, vanishes at the right end, and is zero at a slack constraint. Indeed lowering the prefix is always feasible, and raising it slightly is feasible at a slack constraint. Take first derivatives of squared distance in these directions. Extend $w$ by zero.
+
+Call $w_i>0$ active. There $z_i-z_{i+1}=g_i-\alpha$. Elsewhere $z_i-z_{i+1}=2w_i-w_{i-1}-w_{i+1}\le0$. In one job, writing $e_v$ for the increment, we have
+\[
+ 2z_v\le F_I(x+e_v)-F_I(x)\le 2z_v+{\bf1}_{v\in I}.
+\]
+For the upper bound use $y$ again. For the lower one expand around $z$ and use $\langle z,y'-y\rangle\le0$ for any feasible $y'$, by differentiation along the segment. In particular the rate-weighted linear term satisfies
+\begin{equation}\label{projdrift}
+ 2\sum_v r_v z_v=\sum_i (z_i-z_{i+1})(1-s_i)
+ \le-\alpha\sum_{i:\,w_i>0}(1-s_i).
+\end{equation}
+Here $\sum z=0$, and at an active edge either $s_i=1$ or $g_i\le0$.
+
+We specify two tests. The constants below are absolute. Let $I=[-2R,3R]$, $J=[-8R,8R]$ in vertex indices. For $I$ take $\alpha=M/(100R)$. Let $U$ be a smooth increasing cutoff of $F_I/(RM^2)$, zero through $1/100$ and one from $1/50$ on, with values in $[0,1]$. Consider the event
+\[
+ A_+=\{S_R\ge M,\ \sum_{i=0}^{R-1}(g_i)_+\ge M/2\}.
+\]
+On $A_+$ outside the exception of Lemma~\ref{coherence}, at least one positive slope is at least $M/(2R)>M^{0.99}$ for sufficiently large $M$, so the total negative part throughout $J$ is at most $16R M^{0.99}=o(M)$ uniformly. Thus every one of the leftmost $R$ loads in $I$ exceeds every one of the rightmost $R$ by at least $0.4M$. The corresponding difference in $y$ is at most $0.05 M$. Pairing these sites gives $F_I\ge R(0.35M)^2/2$ and $U=1$.
+
+If $U>0$, the sum of positive slopes inside $I$ is at least $M/30$. Indeed, starting at the actual leftmost load and fitting the sequence with all positive slopes replaced by zero costs at most $|I|$ times the square of that sum. Now use $J$ with $\alpha'=M/(10^6 R)$ and denote its energy by $F_J$. On $\{U>0\}$ outside the same exception, every cut at $i\in[-R-1,2R]$ is active for $J$. To see this compare the mean load on its left prefix with that on the complementary suffix. Here $M/(150R)>M^{0.99}$ for sufficiently large $M$, so again the total negative part in $J$ is $o(M)$. Every left minus right pair is at least $-o(M)$ and at least a fraction $1/16$ of the pairs span all of $I$ (use the first and last $5R$ sites of $J$). Hence the mean difference exceeds $M/600$ for large $M$. The fitted difference is at most $16R\alpha'$. Since the residuals sum to zero, the prefix residual sum is positive. Cauchy's inequality on the two parts, each with at least $5R$ sites, also yields $F_J\ge 10^{-7}RM^2$.
+
+In the next estimates $p=p_R(c_0 M)$ with $c_0=10^{-8}$. For either fit the probability of energy at least $10^{-8}RM^2$, even allowing one extra job at any vertex, is at most $Cp$. Indeed the distance to a fixed set is 1-Lipschitz, so the present energy would be at least $10^{-8}RM^2/4$ for large $M$. The positive-slope fitting bound and $|J|\le17R$ imply a positive sum of at least $10^{-5}M$ on the fitted edges. Divide into at most sixteen blocks of length $R$ and apply the union bound.
+
+For $U$, Taylor expansion and \eqref{projdrift} give
+\begin{equation}\label{cut}
+ \E|\mathcal L U|\le Cp/M^2,\qquad
+ \E\sum_v r_v |\Delta_v U|^2\le Cp/M^2 ,
+ \qquad |\Delta_v U|\le C/(\sqrt R M),
+\end{equation}
+where $\Delta_v$ adds one at $v$ and takes the difference. In detail, wherever a change is possible $F_I=O(RM^2)$ on the transition band enlarged by one job. The first derivative times the linear term is nonpositive. The remaining first order cost is at most $C|I|/(RM^2)$ and the Taylor remainder costs at most $C(F_I+|I|)/(RM^2)^2$, using $r_v\le2$. These give the expectation of the positive part, and stationarity doubles it for absolute value. The same jump bounds give the second estimate directly.
+
+For $F_J/(RM^2)$ use a smooth function with derivative zero below $10^{-8}$, between zero and one everywhere, and equal to one from $10^{-7}$ onwards. The second derivative costs the same as before since it vanishes beyond the transition. Denote this function by $\psi$ and set $v=F_J/(RM^2)$. It grows at most linearly in $v$ and is integrable by the fixed-$n$ moment bound. Retaining the negative term in \eqref{projdrift}, the estimate just used gives
+\[
+ 0=\E\mathcal L\psi(v)\le \frac{Cp}{M^2}
+ -\frac{\alpha'}{RM^2}\E\left[\psi'(v)\sum_{i:\,w_i>0}(1-s_i)\right].
+\]
+Here $w_i$ is for the larger fit. Activity as just proved gives
+\begin{equation}\label{deficits}
+ \E\left[{\bf1}_{\{U>0\}}\sum_{i=-R-1}^{2R}(1-s_i)\right]
+ \le C R\left(\frac{R}{M}p+M^{-7/2}\right).
+\end{equation}
+Indeed the active deficit sum weighted by the derivative has expectation at most $CRp/\alpha'$, and the exceptional states add at most $CR M^{-7/2}$.
+
+Finally let $U_j$ be the first test after $j$ steps with the lazy kernel of Section~\ref{fluc}. For $j\le \gamma n M^2$ and $0<\gamma\le1$,
+\begin{equation}\label{persist}
+ \E|U_j-U_0|\le C\sqrt\gamma\,p .
+\end{equation}
+The martingale part has second moment at most $C\gamma p$ by \eqref{cut} and the sum of absolute predictable drifts has expectation at most $C\gamma p$. On the event that the endpoints differ, of probability at most $Cp$ by their support, use Cauchy's inequality for the martingale part.
+
+\subsection{How many slopes in a block must be large?}
+
+For fixed $0<\epsilon<1/10$ let $b=\epsilon M/R$, and take $M$ large enough that $b\ge4$. For any of the three blocks of edges $[-R,-1]$, $[0,R-1]$ and $[R,2R-1]$ we have the averaged estimate
+\begin{equation}\label{small}
+ \frac1R\sum_{i\ \mathrm{in\ block}}\E[U\,{\bf1}_{\{|g_i|\le b\}}]
+ \le C\epsilon p+C M^{-5/2}.
+\end{equation}
+Use the even test on integers
+\[
+ \phi(z)=\sum_{0\le j<|z|}\max\{0,\min(j+1/2,3b-\epsilon j)\}.
+\]
+Its unit differences have size at most $3b$ and $0\le\phi\le B=3b(3b/\epsilon+1)$. Its second difference is at least $\mathbf{1}_{\{|z|\le b\}}-\epsilon$. Indeed the summands decrease by at most $\epsilon$ per step and equal $j+1/2$ through $j\le b$. At zero the second difference is one.
+
+Put $\phi_i=\phi(g_i)$, $d=\max_v|\Delta_v U|$, and $D_i=(1-s_{i-1})+2(1-s_i)+(1-s_{i+1})$. Then
+\[
+ U{\bf1}_{\{|g_i|\le b\}}\le
+ \mathcal L(U\phi_i)+ B|\mathcal L U|+\epsilon U+
+ \tfrac{3b}2(D_i U+8d).
+\]
+Indeed $\mathcal L(U\phi_i)-\phi_i\mathcal L U$ sums $r_v U(x+e_v)\Delta_v\phi_i$ over $v=i,i+1$. Replacing both coefficients by $U(x)$ gives $U$ times the second difference. The errors in the coefficients sum in absolute value to at most $D_i U/2+4d$ by the rate formula. Take expectations in stationarity. The generator of the product has mean zero. By \eqref{cut} and its support bound, the terms involving $B$ and $d$ cost at most $C B p/M^2+Cbp/(\sqrt R M)$. Average over the block and use \eqref{deficits}. Since $bR/M=\epsilon$, $B\le C\epsilon M^2/R^2$ and $b\le M$, this proves \eqref{small}.
+
+Let $S'_R$ denote the absolute sum on the next $R$ edges. There are two consequences. First,
+\begin{equation}\label{neighbor}
+ \Pro(S_R\ge M,\ S'_R<\epsilon M/2)
+       \le C\epsilon p_R(c_0M)+C M^{-5/2}.
+\end{equation}
+Indeed on $A_+$ outside the exceptional set, $U=1$. The event in question makes at least half the next block small. If instead negative slopes contribute at least $M/2$, reflect the cycle, applying the same argument with the other adjacent block. The constants are uniform in $\epsilon$ once $b\ge4$.
+
+Second, for each fixed $\rho>0$ and $M$ sufficiently large depending on $\rho$,
+\begin{equation}\label{weak}
+ p_R(M)\le \rho\,p_R(c_0M)+C_\rho\,R L(M)/M^2.
+\end{equation}
+Use the two lazy copies from \eqref{cov}. Write $A_+$ for the event in the first initial state and primes for the second copy. For $m=\lfloor\gamma nM^2\rfloor$, at any step $j<m$ and on any central edge $i$,
+\[
+ \Pro(A_+,\ s'_i(j)\le0)\ge \tfrac12\Pro(A_+).
+\]
+This uses independence of the initial states and the second marginal kernel conditional on both starts. Outside a set of probability at most $CM^{-7/2}+C\sqrt\gamma\,p$, the event $A_+$ gives $U_j\ge1/2$ by \eqref{persist}. By \eqref{small} for $|g_i|\le b$ and \eqref{deficits} for $g_i<-b$, since $R/M\le\epsilon$ we have
+\[
+ R^{-1}\sum_{i=0}^{R-1}\Pro(U_j\ge1/2,\ g_i(j)\le b)\le C\epsilon p+C M^{-5/2}.
+\] On the remaining event $g_i(j)>b,\ s'_i(j)\le0$ the integrand in \eqref{cov} is at least $b/4$. Average over the central edges and $0\le j<m$. Equations \eqref{cov} and \eqref{lazy}, with Proposition~\ref{tailprop}, give
+\[
+ \tfrac12\Pro(A_+)
+ \le C(\epsilon+\sqrt\gamma)p+CM^{-5/2}
+       +\frac{Cn}{mb}\sqrt{1+m/n}\,L(m/n).
+\]
+Reflection handles the other sign. Choose $\epsilon,\gamma$ small depending on $\rho$. Since $m/n\ge\gamma M^2/2$ for sufficiently large $M$, the last term is at most $C_{\epsilon,\gamma} R L(M)/M^2$, giving \eqref{weak}. In particular $c_0$ does not depend on these choices.
+
+Taking $\rho<c_0^6$ and iterating while the argument is at least $\sqrt M$ gives, for $M$ sufficiently large,
+\begin{equation}\label{blockweak}
+ p_R(M)\le C R L(M)/M^2,\qquad R\le M^{1/2000},\quad 100R\le n.
+\end{equation}
+Indeed each step satisfies \eqref{regime}, the sum has ratio bounded by $\rho/c_0^2$, and the residual probability is multiplied by at most $M^{-3}$.
+
+\subsection{A moment strictly above two}
+
+\begin{proposition}\label{slopegain}
+For some absolute $\sigma>0$ we have $\E_\pi |g_i|^{2+\sigma}\le C$ uniformly in $n$.
+\end{proposition}
+\begin{proof}
+For $3/2\le q<2$ write
+\[
+ B(R,K)=R^{-1}\E (S_R-K)_+^q.
+\]
+With $c_1=c_0/4$ there is a fixed $\theta<1$ independent of $q$ such that, for $K$ sufficiently large under \eqref{regime} with $M=K$,
+\begin{equation}\label{gainstep}
+ B(R,K)\le \theta B(2R,c_1K)+C K^{-1/2}.
+\end{equation}
+Put $a=S_R$, $d=S'_R$. By superadditivity of the positive excess to power $q$, $(a+d-c_1K)_+^q$ dominates $(a-K)_+^q+(d-K)_+^q$. On $a>K,\ d\ge\epsilon a/4$ it dominates their sum by at least an additional $c\epsilon(a-K)^q$. Indeed apply the power to $x=a-K$ and $y=d$ and use $(x+y)^q-x^q-y^q\ge c\min(x,y)\max(x,y)^{q-1}$, by convexity and $q-1\ge1/2$.
+
+The lost expectation of $(a-K)_+^q$ on $a>K,\ d<\epsilon a/4$ is bounded by
+\[
+ C\sum_{M=K,2K,\ldots} M^q\left(\epsilon p_R(c_0M)+M^{-5/2}\right)
+ \le C\epsilon\,\E(a+d-c_1K)_+^q+C K^{-1/2}
+\]
+by \eqref{neighbor} on $M\le a<2M$. The last sum over the powers of two follows pointwise by summing $M^q$ for $c_0M\le a$, where $a-c_1K\ge3a/4$. All these constants are uniform in $q$. Writing $Y=\E(a+d-c_1K)_+^q$, rotation gives
+\[
+ (1+C\epsilon^2)Y\ge (2+c\epsilon)\E(a-K)_+^q-C K^{-1/2}.
+\]
+Fix $\epsilon$ sufficiently small that $\theta=2(1+C\epsilon^2)/(2+c\epsilon)<1$ and divide to get \eqref{gainstep}.
+
+Take $J=\lfloor\eta\log K\rfloor$ with a fixed $\eta>0$ so small that $2^J\le K^{1/5000}$ and $c_1^JK\ge\sqrt K$. If $100\cdot2^J\le n$, iterate \eqref{gainstep} from $(1,K)$ to $(2^J,c_1^J K)$. Put $R_*=2^J$ and $K_*=c_1^J K$. Since $R_*\le K_*^{1/2000}$, \eqref{blockweak} gives
+\[
+ B(R_*,K_*)\le R_*^{-1}\int_{K_*}^\infty q x^{q-1}p_{R_*}(x)\,dx
+ \le C\int_1^\infty q x^{q-3} L(x)\,dx=C_q<\infty.
+\] The terminal term has multiplier $\theta^J\le\theta^{-1} K^{\eta\log\theta}$. The errors form a sum bounded by $C K^{-1/4}/(1-\theta)$. Thus $B(1,K)\le C_q K^{-\beta}$ for some $0<\beta\le1/4$ independent of $q$. If $n<100\cdot2^J$, the earlier fourth moment bound $\E W^4\le Cn^6$ and $|g_i|\le2W$ give the same estimate directly. Take $q=2-\beta/2$ to obtain $\Pro(|g_i|>2K)\le C K^{-2-\beta/2}$. Integration gives the claim, for instance with $\sigma=\beta/4$.
+\end{proof}
+
+\section{Columns at nearby marks}\label{cols}
+
+The moment gain gives a spatial saving in the waiting cost. By Proposition~\ref{slopegain}, the proof of Lemma~\ref{miss} now gives miss probability $C(1+m/n)^{-1-\sigma/2}$. Indeed the large-slope term is bounded by Markov's inequality at exponent $2+\sigma$, and we take $\varepsilon$ small enough to absorb the denominator ratio $3^{1+\sigma/2}$. Fix
+\[
+ 1<\tau<\min(2,1+\sigma/2),\qquad \lambda=1-1/\tau>0 .
+\]
+In a stationary list, in either reading direction, use the ages $a_{si}$ reset at the beginning as in Section~\ref{products}. The mass $\mu_s(i)=1+a_{si}$ has $\tau$-norm at most $Cn$ by summation of the miss tail. For the maximum $W_s(r)$ of the mass of an arc of at most $r$ boundaries, $1\le r\le N$, H\"older's inequality gives
+\begin{equation}\label{localwait}
+ \|W_s(r)\|_\tau\le r^\lambda \left(\sum_i \E\mu_s(i)^\tau\right)^{1/\tau}
+ \le C nN(r/N)^\lambda .
+\end{equation}
+The same bound holds if ages are restarted within the list. No independence in space is needed.
+
+Let $B_s$ be the product of the first $s$ projections and put $M_s=\max_{ij}|(B_s)_{ij}-1/N|$. This maximum decreases when a doubly stochastic matrix is put on either side. Every row or column energy is at most $M_s$, since $e(f)=\sum_i f_i(f_i-1/N)$ for a probability row. Each point row as it evolves has just one rise and one fall around the circle, allowing flat stretches. Indeed each new cell mean occurs somewhere in that cell in the piecewise linear interpolation. Sampling these values in cyclic order and repeating them preserves this property. Thus $U(f)=2(\max f-\min f)\le4M_s$ for a row of $B_s$.
+
+\subsection{The largest entry}
+
+\begin{lemma}\label{peak}
+Write $u=k/(nN^2)$ and $a=1/(1+\lambda)<1$. For all $k\ge1$,
+\[
+ \|M_k\|_\tau\le\frac C N
+ \begin{cases}u^{-a},&u\le1,\\u^{-1},&u\ge1,\end{cases}
+ \qquad
+ \E M_k\le\frac C N\min(u^{-a},u^{-\tau}).
+\]
+\end{lemma}
+\begin{proof}
+Follow any point row $f_s$ through $2k$ projections. Apply \eqref{chargeeq} to steps $k\le s<2k$, with fresh ages, $\ell=b=k/512$. At each step use weight one on the $r$ consecutive boundaries starting at a maximum of $f_s$, zero elsewhere. Comparing the maximum to the average of the $r$ marks starting there gives
+\[
+ e(f_{2k})\le e(f_s)\le \max f_s-1/N
+ \le 1/r-1/N+\sum_i z_{si}d_i(f_s).
+\]
+Write $\overline W=k^{-1}\sum_{s=k}^{2k-1} W_s(r)$. Since $d_i\le1$, $U(f_k)\le4M_k$ and $e(f_k)\le M_k$, summing gives
+\[
+ e(f_{2k})\le 1/r-1/N+M_k/64+C\overline W/k .
+\]
+The last bound works simultaneously for every row. A centered entry of $B_{4k}$ is the inner product of a centered row from the first half and a centered row from the transposed second half. Bound the absolute product by half the sum of the energies. Both earlier maxima have the law of $M_k$ by stationarity and transposition. Consequently by \eqref{localwait},
+\[
+ \|M_{4k}\|_\tau\le \|M_k\|_\tau/64+1/r-1/N+
+ C(nN/k)(r/N)^\lambda .
+\]
+For $u\ge1$ take $r=N$. For $u<1$ take $r=\lceil N u^a\rceil$ if $N u^a\ge1$, using $M_{4k}\le1$ otherwise. The error is at most $C N^{-1}\min(u^{-a},u^{-1})$. Induct on powers of four, since this comparison function decreases by a factor of at most four, and use monotonicity between powers. The base case follows from $M_1\le1$ and $a>1/2$.
+
+For the stronger expectation at large $k$, split the product of length $2k$ in half. If $A,B$ are the two entry maxima then $M_{2k}\le\min(A,B,NAB)$ by matrix multiplication. Hence $M_{2k}\le N^{\tau-1}(AB)^{\tau/2}$ by interpolation between $\sqrt{AB}$ and $NAB$. Cauchy's inequality and the first bound give the claim, again using monotonicity.
+\end{proof}
+
+\subsection{A summable modulus of continuity}
+
+Write $b_{si}$ for column $i$ of $B_s$ and let $D_s(r)$ be the maximum of $\|b_{si}-b_{sj}\|_2^2$ over circular distances at most $r$ between marks. The spatial gain is small but positive.
+\begin{proposition}\label{modulus}
+There is an absolute $0<\xi<1$ such that for $\rho=r/N$, $1\le r\le N$,
+\[
+ \frac1N\sum_{s\ge0}\E M_s\le Cn,\qquad
+ \frac1N\sum_{s\ge0}\E D_s(r)\le Cn\rho^\xi .
+\]
+\end{proposition}
+\begin{proof}
+In the window $k\le s<2k$, let $\mathbb E_*$ average both the stationary list of length $2k$ and a uniform index in the window. Let $V_s$ be the maximum column $\ell^1$ difference at distances at most $r$, so $V_s\le2$. Choose at each $s$ an arc of at most $r$ boundaries between a maximizing pair. Its indicator $z_{si}$ is the same for all rows. The sum over the rows of $\sum_i z_{si}d_i(f_s)$ dominates $V_s$ by the triangle inequality along the arc. Apply \eqref{chargeeq} on the window with fresh ages, $\ell=b=k\rho^{\lambda/2}$ and sum over all rows. By \eqref{localwait},
+\[
+ \mathbb E_* V_s
+ \le 5(\ell/k)N\E M_k+129N\,\mathbb E_* W_s(r)/\ell
+ \le C\rho^{\lambda/2}\max(1,u^{-1}),
+\]
+where we used Lemma~\ref{peak} and $k=u nN^2$. Since $D_s(r)\le2 M_k V_s$, H\"older's inequality with $V_s\le2$ yields
+\[
+ \mathbb E_* D_s(r)
+ \le C\|M_k\|_\tau(\mathbb E_* V_s)^\lambda
+ \le (C/N)\rho^{\lambda^2/2}\max(1,u^{-2}).
+\]
+We also have $\mathbb E_* D_s(r)\le4\E M_k$. Therefore the window contribution after division by $N$ is at most
+\[
+ Cn\min\left\{u^{1-a},\ u^{1-\tau},\
+             \rho^{\lambda^2/2}\max(u,u^{-1})\right\}.
+\]
+Take $k=1,2,4,\ldots$. Interpolate the minimum of the first two terms with the last term, giving the latter weight $\omega$ with $0<\omega<\min(1-a,\tau-1)/4$. The power of $u$ is strictly positive below one and strictly negative above. Summing gives the claim with $\xi=\omega\lambda^2/2$. The first assertion follows from the first two terms alone by Lemma~\ref{peak}. Both initial terms at $s=0$ fit since $\rho\ge1/N$.
+\end{proof}
+
+\section{Chaining interval averages}\label{chaining}
+We first record a martingale estimate that allows a random predictable bound on the variance.
+\begin{lemma}\label{lp}
+Let $M$ be a martingale in $\R^n$ starting at zero with coordinate jumps of absolute value at most one. Let $v_s$ be a nonnegative $\mathcal F_{s-1}$-measurable bound on the conditional second moment of each coordinate jump at step $s$. For $h=\lceil1+\log n\rceil$,
+\[
+ \E\max_i |M_i(m)|^2\le 12h^2+54h\sum_{s=1}^m\E v_s.
+\]
+\end{lemma}
+\begin{proof}
+For a scalar $z$ put $w(z)=z^2+4h^2$. For the current vector $z$ write $w_i=w(z_i)$,
+\[
+ S=\sum_i w_i^h,\qquad Y=S^{1/h}.
+\]
+Then $Y\ge\max_i z_i^2$, and its initial value is $4h^2 n^{1/h}\le12h^2$. The offset $4h^2$ ensures that one jump is small enough to use a quadratic estimate even after taking the $h$th power.
+
+For one coordinate with value $x$ and jump $d$ let $b=2xd+d^2$, $w=w(x)$. We have $h|b|\le h(2|x|+1)\le w$ and $b^2\le8wd^2$. Thus
+\[
+ \frac{w(x+d)^h}{w^h}=(1+b/w)^h
+ \le e^{hb/w}\le1+hb/w+h^2 b^2/w^2.
+\]
+Take conditional expectations at step $s$. The linear term in $d$ vanishes, so with primes for the next values,
+\[
+ \E[S'-S\mid\mathcal F_{s-1}]\le 9h^2 v_s\sum_i w_i^{h-1}.
+\]
+By H\"older's inequality the sum is at most $n^{1/h}Y^{h-1}\le3Y^{h-1}$. Even a bound of $6Y^{h-1}$ suffices and follows by splitting at $w_i=Y/3$. Below this threshold use $n(Y/3)^{h-1}\le3Y^{h-1}$, and above it use $w_i^{h-1}\le3w_i^h/Y$. By convexity,
+\[
+ hY^{h-1}(Y'-Y)\le S'-S.
+\]
+The conditional drift of $Y$ is therefore at most $54h v_s$. Sum to get the result.
+\end{proof}
+
+\subsection{From marks back to loads}
+
+Use a binary partition of the $n$ consecutive vertices, halving each interval into two lengths differing by at most one. Fix $0<\nu<1/2-1/(2+\sigma)$ and stop at depth $J=\lfloor(1-\nu)\log_2 n\rfloor$. All the intervals at depth $j$ have lengths $\lfloor n/2^j\rfloor$ or $\lceil n/2^j\rceil$. For a step from level $j$ to level $j+1$ write $l=n/2^j$. Each contrast $w$ is the uniform average on a child minus that on its parent. There are $2^{j+1}$ such contrasts.
+
+For the terminal incidence matrix $S$ in \eqref{jumps}, $\|Sw\|_1\le8$, with support in an arc of at most $r=\min(N,\lceil 6l\rceil)$ marks. Although $\sum_i w_i=0$, in general $\sum_i(Sw)_i\ne0$. However the number of marks choosing vertices in an interval $I$ is $2|I|$ up to an error at most two, by counting internal and boundary edges. Each child has length at least $l/4$, so $|\sum_i(Sw)_i|\le C/l$. Subtract any one centered column in the arc from all the centered columns there, and restore it with this small coefficient. With $\mathcal J$ denoting the uniform matrix this gives
+\[
+ \|(B_s-\mathcal J)Sw\|_2^2
+ \le C\big(D_s(r)+l^{-2} M_s\big).
+\]
+This estimate is pathwise, including when some terminal cells are empty.
+
+Start in equilibrium and reveal the jobs for a fixed horizon $m$ as in Section~\ref{fluc}. At each level $j<J$, form the martingale of terminal contrasts, subtracting its initial value. The jump in any one contrast has absolute value at most two since it is a difference of averages of coordinate jumps bounded by one in absolute value. By \eqref{jumps} and Jensen's inequality a common conditional second moment bound for all the jumps at this level, with $s$ jobs still to follow and current state $x$, is
+\[
+ (C/N)\E_x[D_s(r)+l^{-2}M_s].
+\]
+Taking expectations, stationarity and Proposition~\ref{modulus} bound the expected sum of these budgets by $Cn(2^{-j\xi}+l^{-2})$ independently of $m$. Apply Lemma~\ref{lp} to the martingale divided by two, with dimension $2^{j+1}$. For $Y_m=Z^{[m]}-P^mZ(X^{[0]})$ we obtain
+\begin{equation}\label{level}
+ \left\|\max_{w\text{ at level }j}|\langle w,Y_m\rangle|\right\|_{L^2}
+ \le C\left(j+1+\sqrt{(j+1)n}\left(2^{-j\xi/2}+1/l\right)\right).
+\end{equation}
+The sum over levels is at most $C\sqrt n$. Indeed the geometric term is summable, $l\ge n^\nu$, and any fixed positive power of $n$ absorbs powers of $\log n$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For fixed $n$, $\E_\pi\|P^m Z\|^2$ decreases to a finite limit by conditional Jensen. For every fixed $h$, the expected conditional variance of $P^m Z(X^{[h]})$ given the start is the difference of these quantities at $m$ and $m+h$, hence tends to zero. Flat has positive stationary probability. From flat the conditional mean $P^{m+h}Z(0)$ is zero by rotation. Thus $P^mZ(x)\to0$ at each profile reachable from flat. These have full stationary mass by the construction from flat in Section~2. Convergence holds in $L^2(\pi)$ by the uniform fourth moment from Jensen and stationarity. This argument does not require convergence in law along successive counts.
+
+Telescope the averages of $Y_m$ along each branch from its zero overall average. The largest absolute terminal block average has $L^2$ norm at most $C\sqrt n$ by \eqref{level} and the triangle inequality. Let $m\to\infty$ for fixed $n$. By the preceding paragraph and stationarity this bounds the largest absolute average of $Z$ over the final blocks under $\pi$. Within each such block the error of replacing a load by its block average is at most $3n^\nu\max_i|g_i|$. Its $L^2$ norm is at most $C n^{\nu+1/(2+\sigma)}$ by Proposition~\ref{slopegain} and the sum of the $(2+\sigma)$-moments. The gap is at most twice the largest absolute centered load. This proves $\E_\pi G^2\le Cn$. Apply \eqref{sand}, square and average for every fixed count, then take the independent Poisson mixture for each physical time.
+\end{proof}
+
+\section{What changes with unequal rates?}\label{rates}
+
+We give a separate hand argument on a finite connected graph. Keep greedy placement and fair ties. Scale the positive edge rates to sum to $n$, the number of vertices. For a nonempty proper set $S$ let
+\[
+ \delta(S)=|S|-\sum_{e\subset S}\lambda_e .
+\]
+This is the rate at which $S$ must win jobs across its boundary to keep pace. Menshikov, Sisko and Vachkovskaia \cite[Remark 2.1, Theorems 3.1 and 3.3]{shape} give a stability criterion for more general neighbourhoods in terms of strictly positive routings. For queues with service rate one at each vertex, $\delta(S)/|S|$ is the quantity used by Olesker-Taylor, Sauerwald and Zanetti \cite[Definition 1.2]{osz}. We give the short drift argument here because it also describes the gap as one set approaches its limit.
+
+\paragraph{Stability.}
+There is an invariant probability exactly when every $\delta(S)>0$. Indeed, let $H_S$ be the current rate at which crossing edges give jobs to $S$. In stationarity the mean drift of $\sum_{i\in S}Z_i$ is zero, even without an integrability hypothesis. Clip the sum to $[-K,K]$ and let $K\to\infty$, using bounded jumps. Hence $\E H_S=\delta(S)>0$, since flat has positive mass by reachability and the graph is connected.
+
+Conversely let $\mathcal L$ be the rate generator and $S_j=\{i:x_i\ge j\}$. Then
+\[
+ \mathcal L Q=n-1-2\sum_{\min x<j\le\max x}\delta(S_j).
+\]
+Indeed the load chosen on an edge is the minimum of its two loads. Above $\min x$ it contributes at level $j$ exactly for edges internal to $S_j$, whereas the centering term contributes $|S_j|$. Strict positivity gives the drift argument of Section~2 with $\sum_j\delta(S_j)\ge G\min_S\delta(S)$. This proves existence, uniqueness and finite moments of all orders for each such system.
+
+\paragraph{One nearly saturated set.}
+Suppose $\delta(A)=\varepsilon$ and all other slacks are at least $c$, where $0<2\varepsilon\le c\le1$. For $T$ exponential of mean $1/2$ and every $1$-Lipschitz function $f$ on $\R$, we claim
+\begin{equation}\label{heavy}
+ \left|\E_\pi f(\varepsilon G)-\E f(T)\right|
+ \le 26 n^2\sqrt{\varepsilon}/c .
+\end{equation}
+In particular the mean gap is asymptotic to $1/(2\varepsilon)$ whenever the right side tends to zero.
+
+\begin{proof}
+Put $a=|A|$, $b=n-a$, $\kappa=1/a+1/b$, $h=\one_A-(a/n)\one$, $D=\bar x_A-\bar x_{A^c}$ and $H=H_A$. The increments of $D$ are $1/a,-1/b$, at rates $a+H-\varepsilon,b-H+\varepsilon$. Thus $\mathcal LD=\kappa(H-\varepsilon)$ and $\E H=\varepsilon$. The distance $V$ of $Z$ from the ray $\R_+ h$ satisfies
+\[
+ V^2=\|Z-D_+h\|^2=Q-D_+^2/\kappa.
+\]
+Let $L=(\min_A x-\max_{A^c}x)_+$ count the levels with $S_j=A$, and put $R=G-L$. Subtracting $L\one_A$ leaves range $R$, so $V\le\sqrt n R$. By convexity of $D_+^2$ and $D_+\le G$,
+\[
+ \mathcal L V^2\le n-1-2\varepsilon L-2cR-2D_+(H-\varepsilon)
+ \le n-cV/\sqrt n .
+\]
+Set $W=\sqrt{1+V^2}$. Its jumps $u$ have size at most one since distance is Lipschitz. Use $\Delta(W^3)=\tfrac32 W\Delta(W^2)+\tfrac32 Wu^2+u^3$ to get
+$\mathcal L W^3\le 4nW-3cWV/(2\sqrt n)$.
+Thus $v=\|V\|_2$ satisfies $v^2\le(8n^{3/2}/3c)(1+v)$, giving $v\le4n^{3/2}/c$.
+The residual $Z-D_+h$ has range at most $2V$, so $|G-D|\le4V$. Also $|D|\le2V$ when $H>0$, since a crossing edge can then give a job to $A$ only if some load there is no higher than one outside.
+
+Set $g(x)=\E f(T)-\E f(x+T)$. Integration against $2e^{-2t}$ on $t\ge0$ gives $g'/2-g=f-\E f(T)$. Thus $g(0)=0$, $|g'|\le1$ by Lipschitz continuity of $g$, and $g'$ is $4$-Lipschitz. Apply stationarity to a primitive of $g$ at $X=\varepsilon D$. The rate-weighted sum of squared jumps of $D$ is $\kappa[1+(1/a-1/b)(H-\varepsilon)]$, of mean $\kappa$. Absolute cubes are no larger. Taylor expansion through second order, divided by $\kappa\varepsilon^2$, gives
+\[
+ \left|\E\left[(H/\varepsilon-1)g(X)+g'(X)/2\right]\right|
+ \le \tfrac12\E|H-\varepsilon|+\tfrac23\varepsilon\le 5\varepsilon/3 .
+\]
+The primitive has at most quadratic growth. The term involving $H$ costs at most $\E[H|D|]\le2v\sqrt{n\varepsilon}$ since $H\le n$. Replacing $D$ by $G$ costs at most $4\varepsilon v$. Adding these errors proves \eqref{heavy}.
+\end{proof}
+
+\paragraph{A stable ring with a large gap.}
+For $n=2m\ge4$, take $m$ consecutive edges of rate $1+(1-\varepsilon)/m$ and the remaining $m$ of rate $1-(1-\varepsilon)/m$. The $m+1$ vertices of the first path form $A$. Each proper induced subgraph is a forest, so its slack equals its component count minus the excess rate above one on its internal edges. For $A$ this gives $\varepsilon$. Disconnected sets have slack at least $1+\varepsilon$. Every other connected proper set misses a fast edge or includes a slow one, giving slack at least $1/m$. With $\varepsilon=n^{-8}$, \eqref{heavy} gives $\E_\pi G\sim n^8/2$, though every rate differs from one by less than $2/n$. The power eight is only a choice. The right side of \eqref{heavy} is $13n^3\sqrt\varepsilon$ here, so $\E_\pi G\sim1/(2\varepsilon)$ for any $\varepsilon=o(n^{-6})$, and no function of $n$ alone bounds the mean gap on these rings. A uniform square-root bound from flat would pass to equilibrium by Cesàro averaging and truncation. It too fails for these rates.
+
+\section{What the formal proof establishes}\label{formal}
+
+The Lean proof allows arbitrary integer loads and imposes no cap. All names below are in the namespace \texttt{RingGap}. The source map in \texttt{AUDIT.md} distinguishes exact translations from the intermediate bounds that take a different form.
+
+\paragraph{Rules and quantifiers.}
+In \texttt{Statement.lean}, a mark in \texttt{Fin n} $\times$ \texttt{Bool} specifies an edge and a tie bit. Of its two marks, both give the job to the lighter end if loads differ and one goes to each end on equality. The operator \texttt{P} averages over the $2n$ marks, so its $k$-fold iterate at the zero vector is the law from equal loads tested after $k$ rounds. The common initial value has no effect by translation. The functions \texttt{gap} and \texttt{gap2} give the range and its square.
+
+\paragraph{Physical time.}
+For independent unit-rate edge clocks the next waiting time has survival probability $e^{-nu}$ at $u$. The joint density for that wait and any specified winning edge is $e^{-nu}$. Thus the label is uniform and independent of the wait. The memoryless property repeats this argument after each arrival. Integrating $n^ke^{-nt}$, including survival from the last job to $t$, over $0<u_1<\cdots<u_k<t$ gives probability $e^{-nt}(nt)^k/k!$ of $k$ jobs by $t$, with independent uniform labels. Hence $X_t$ has the law of $X^{[K]}$ with $K$ Poisson of mean $nt$ and independent of the marks. Lean begins at this mixture in \texttt{StatementA.lean}. Each infinite series in the conclusions has a \texttt{HasSum} witness.
+
+\paragraph{Equilibrium and the answer.}
+Invariance tests bounded nonnegative functions unchanged by common shifts, including the indicator of each equivalence class. Subtracting coordinate zero chooses a representative. The theorem \texttt{equilibrium} gives existence and uniqueness on those representatives. The theorem \texttt{clock\_iff} equates invariance for one job and all physical times. Both \texttt{RootSquare} and \texttt{Root} permit either condition and any choice of representatives. In \texttt{Exact.lean}, \texttt{ringExact} proves their conjunction. It supplies all six bounds in one theorem, with the constant for each moment outside the quantifiers over $n$, count, time and law.
+
+\paragraph{Where the proofs differ.}
+Lean takes finite averages of paths from flat and passes to invariant laws using truncation. A generator estimate for two opposed slopes replaces the look back in Lemma~\ref{coherence}. The fitted intervals have five and seven blocks. In place of the power $q<2$, the proof uses
+\[
+ H_{K,B}(x)=\min\{(x-K)_+,B\}^2 .
+\]
+For $x=S_R$, $y=S'_R$, $b=10^{-49}$ and $D=2^{36}$, \texttt{Capped.lean} gives
+\[
+ (1+b)H_{K,B}(x)+H_{K,B}(y)
+ \le H_{K/D,2B}(x+y)+bH_{K,B}(x)\one_{\{y<b\min(x,B)\}} .
+\]
+Doubling the cap matters when both children saturate. The neighbour estimate pays for the last term. Iteration gives \texttt{Fit.slopeGain}, the moment of Proposition~\ref{slopegain}.
+
+The formal proof sums squared column differences over finite windows. At depth $j$ of a binary tree it saves a factor $(j+1)^{-8}$ on long blocks. The tree starts at the least power of two at least $n$, wrapping as needed. Its root average cancels between any two leaves. Short blocks use the maximum slope. A finite coupling in \texttt{SquareMemory.lean} replaces the limiting argument about conditional means. These estimates give \texttt{sharpStationary}. The common-mark comparison then gives the deterministic counts.
+
+\paragraph{Reading the final declarations.}
+The following names can be inspected after \texttt{import Exact}. The file \texttt{RootTransfer.lean} also proves that the stationary second moment alone suffices under these dynamics.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\texttt{RingGap.Fit.slopeGain} & Uniform stationary slope moment of order $>2$\\
+\texttt{RingGap.sharpStationary} & Second gap moment on normalized representatives\\
+\texttt{RingGap.exactSecondMoment} & Second gap moment in all three settings\\
+\texttt{RingGap.problem9\_1} & First gap moment in all three settings
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Measurements and limits}
+
+We began every run at equal loads and stopped at $k=n^3$, the beginning of the saturated range in Okechukwu's fixed-count lower bound. Each run contributes one observation. In particular these measurements keep the phase of the total load modulo $n$ fixed.
+
+\begin{center}
+\begin{tikzpicture}[x=2.1cm,y=2.85cm,font=\small]
+\foreach \y in {0.4,0.6,0.8,1.0,1.2,1.4,1.6,1.8}{
+ \draw[black!15] (1.36,\y)--(8.16,\y);
+ \node[left,black!75] at (1.36,\y) {\y};
+}
+\foreach \n in {3,4,5,6,8,12,16,24,32,48,64,96,128,192,256}{
+ \pgfmathsetmacro{\xx}{ln(\n)/ln(2)}
+ \draw[black!60] (\xx,.34)--(\xx,.31) node[below,black] {\scriptsize \n};
+}
+\node[anchor=west] at (1.32,1.99) {Mean $G/\sqrt n$};
+\node at (4.76,.055) {Servers $n$ (logarithmic scale)};
+\draw[black!60] (1.36,.34)--(8.16,.34);
+\newcommand{\exactpoint}[2]{
+ \pgfmathsetmacro{\xx}{ln(#1)/ln(2)}
+ \draw[ochre,thick] (\xx,#2) circle (4.1pt);
+}
+\newcommand{\samplepoint}[3]{
+ \pgfmathsetmacro{\xx}{ln(#1)/ln(2)}
+ \draw[tealink,thick] (\xx,#2-#3)--(\xx,#2+#3);
+ \foreach \z in {#2-#3,#2+#3}
+  \draw[tealink,thin] (\xx-.041,\z)--(\xx+.041,\z);
+ \fill[tealink] (\xx,#2) circle (1.65pt);
+}
+\input{measurements.tex}
+\fill[white] (5.32,.49) rectangle (8.12,.94);
+\draw[ochre,thick] (5.5,.82) circle (4.1pt) node[right=5pt,black] {Exact enumeration};
+\draw[tealink,thick] (5.5,.54)--(5.5,.70);
+\draw[tealink,thin] (5.459,.54)--(5.541,.54) (5.459,.70)--(5.541,.70);
+\fill[tealink] (5.5,.62) circle (1.65pt) node[right=5pt,black] {Simulation $\pm\,2$ standard errors};
+\end{tikzpicture}
+\parbox{.96\linewidth}{\small\textbf{Figure 2. Measurement after exactly $n^3$ jobs.} Open circles give exact means for $n=3,4,5$. Dots give sample means over independent runs. Bars smaller than a dot can be hard to see. They measure sampling error only.}
+\end{center}
+
+\paragraph{Reproduction.}
+Exact enumeration groups profiles by rotation, reflection and common translation. These preserve both the gap and the transition law on classes. Starting with one word of length zero, add its count to the successor for each of the $2n$ marks. After $k$ steps divide the gap-weighted count by $(2n)^k$. The three exact ratios are $0.43404$, $0.71372$ and $0.86108$ to five decimal places.
+
+The simulation used 126,944 runs in total, from 16,384 per size for $n\le16$ to 96 for $n=256$. The latter gave $1.731\pm0.084$. For $r$ runs the plotted half-width is twice the sample standard deviation of the gaps divided by $\sqrt{rn}$. The files \texttt{simulate.c}, \texttt{measurements.csv} and \texttt{measure.py} supply the sampler, integer totals and plot calculations.
+
+\paragraph{Limits.}
+Theorem~\ref{main} gives neither a useful numerical constant nor a uniform exponential tail at scale $\sqrt n$. Its proof uses the cyclic order of the marks. It gives no comparable upper bound on general bounded-degree graphs or the square torus. The clock identification, the measurements, Section~\ref{rates} and the exact form of several intermediate lemmas lie outside the Lean proof. So do the lower bounds, for which Okechukwu reports a separate Lean proof \cite[p.~4]{local}.
+
+\paragraph{Authorship and search.}
+OpenAI's GPT-6.3 Astra found and wrote the proofs. The hand proof of the $\sqrt n$ bound was read line by line by Anthropic's Claude Opus 5.6. A later run of the same model read this manuscript, compared the Lean statements with the printed problem, and rechecked Section~\ref{rates} and the clock derivation by hand and on small cases. It did not review the Lean proofs. Sri Nesan ran the project and takes responsibility. No mathematician has refereed it. An AI assistant searched the public web, arXiv and the 2026 proceedings on 27 December 2026 and found no earlier answer to Problem~9.1.
+\small
+\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{bf} N. Bansal and O. N. Feldheim, The power of two choices in graphical allocation, \href{https://arxiv.org/abs/2106.06051v2}{arXiv:2106.06051v2}, 20 November 2021.
+\bibitem{shape} M. V. Menshikov, V. V. Sisko and M. Vachkovskaia, Introduction to shape stability for a storage model, \href{https://arxiv.org/abs/0709.0121}{arXiv:0709.0121v3}, 4 May 2011.
+\bibitem{local} O. Okechukwu, Local decisions, diffusive influence, and lower bounds for graphical balanced allocation, \href{https://arxiv.org/abs/2609.38726v2}{arXiv:2609.38726v2}, 5 October 2026.
+\bibitem{global} O. Okechukwu, Sharper bounds for graphical two-choice allocation, \href{https://arxiv.org/abs/2611.01369v1}{arXiv:2611.01369v1}, 1 November 2026.
+\bibitem{osz} S. Olesker-Taylor, T. Sauerwald and L. Zanetti, Graphical balanced allocations with removals, \emph{37th International Conference on Probabilistic, Combinatorial and Asymptotic Methods for the Analysis of Algorithms}, LIPIcs 381, article 26, 13 July 2026, \href{https://doi.org/10.4230/LIPIcs.AofA.2026.26}{doi:10.4230/LIPIcs.AofA.2026.26}.
+\end{thebibliography}
+\end{document}

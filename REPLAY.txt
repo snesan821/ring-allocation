@@ -1,0 +1,217 @@
+Statement checked 9 constants
+Cells checked 21 constants
+Boundary checked 17 constants
+Slots checked 13 constants
+Ends checked 13 constants
+Charge checked 7 constants
+Credit checked 13 constants
+Product checked 55 constants
+Window checked 26 constants
+Spread checked 18 constants
+Bounds checked 10 constants
+Average checked 65 constants
+Tag checked 29 constants
+Jumps checked 30 constants
+Martingale checked 38 constants
+Maximum checked 9 constants
+Idle checked 12 constants
+Trace checked 12 constants
+Sandwich checked 21 constants
+Blocks checked 12 constants
+Sums checked 8 constants
+Reduction checked 17 constants
+Early checked 14 constants
+Drift checked 23 constants
+Linear checked 5 constants
+Cesaro checked 19 constants
+Rates checked 35 constants
+Obstacles checked 37 constants
+Stopping checked 29 constants
+Survival checked 21 constants
+Midpoint checked 16 constants
+Misses checked 14 constants
+Runs checked 45 constants
+Waiting checked 19 constants
+Oriented checked 24 constants
+Overshoot checked 9 constants
+Holds checked 27 constants
+Center checked 21 constants
+Motion checked 9 constants
+Prediction checked 14 constants
+SlowVariance checked 4 constants
+Evolve checked 19 constants
+Split checked 23 constants
+Covariance checked 14 constants
+Mirror checked 21 constants
+Rise checked 10 constants
+Compare checked 4 constants
+SumTails checked 14 constants
+TailStep checked 16 constants
+TailScale checked 14 constants
+Close checked 7 constants
+Ranks checked 30 constants
+Exchange checked 36 constants
+PairKernel checked 21 constants
+Crossing checked 32 constants
+Persistent checked 8 constants
+Radius checked 29 constants
+RadialMean checked 6 constants
+Downhill checked 20 constants
+SmallDepth checked 7 constants
+RadialFall checked 14 constants
+InversePower checked 3 constants
+Bonus checked 7 constants
+Potential checked 13 constants
+Cutoff checked 5 constants
+Forget checked 9 constants
+Polynomial checked 6 constants
+Theorem checked 5 constants
+StatementA checked 32 constants
+Weights checked 7 constants
+Poisson checked 7 constants
+Clock checked 9 constants
+Reach checked 6 constants
+Harmonic checked 2 constants
+Empirical checked 9 constants
+Envelope checked 10 constants
+Stationary checked 3 constants
+Main checked 1 constants
+Smooth checked 12 constants
+PowerNorm checked 12 constants
+SmoothStep checked 12 constants
+SmoothGap checked 9 constants
+Energy checked 10 constants
+Cubic checked 6 constants
+PairFourth checked 5 constants
+SquareMemory checked 4 constants
+SquareSandwich checked 11 constants
+Second checked 3 constants
+Boxes checked 16 constants
+Cluster checked 8 constants
+Equilibrium checked 7 constants
+Target checked 1 constants
+RootTransfer checked 7 constants
+SlopeTarget checked 2 constants
+Fitted checked 27 constants
+FitEnergy checked 14 constants
+FitDrift checked 12 constants
+Amplify checked 6 constants
+LocalCharge checked 9 constants
+LocalProduct checked 20 constants
+LiftContrast checked 12 constants
+SlopeTest checked 17 constants
+SmallDrift checked 20 constants
+SmallStationary checked 11 constants
+EmpiricalBound checked 6 constants
+ArcDrift checked 24 constants
+EdgeTail checked 13 constants
+ValleyTest checked 9 constants
+ValleyDrift checked 12 constants
+AreaTail checked 11 constants
+Opposition checked 11 constants
+Coherence checked 11 constants
+FitRadius checked 11 constants
+FitCut checked 14 constants
+FitInner checked 9 constants
+CutPersistence checked 7 constants
+Segment checked 21 constants
+SegmentMass checked 11 constants
+ResidualDrop checked 14 constants
+ActiveCuts checked 10 constants
+TwoFits checked 38 constants
+FitSupport checked 16 constants
+FitDeficits checked 10 constants
+FitProbe checked 11 constants
+LowBlock checked 12 constants
+BlockSymmetry checked 12 constants
+Spreading checked 20 constants
+Neighbor checked 10 constants
+ChargeRotation checked 12 constants
+SensorPair checked 6 constants
+BlockCharge checked 8 constants
+VarianceScale checked 4 constants
+BlockWeak checked 7 constants
+WeakStationary checked 6 constants
+Scales checked 34 constants
+WeakStep checked 7 constants
+BlockBound checked 5 constants
+Capped checked 15 constants
+DyadCover checked 16 constants
+CapBudget checked 7 constants
+CapContract checked 6 constants
+CapLimit checked 3 constants
+CapIteration checked 13 constants
+EdgeScales checked 18 constants
+EdgeDecay checked 6 constants
+SeriesCover checked 3 constants
+SlopeMoment checked 4 constants
+UsableSlope checked 11 constants
+DyadicWait checked 14 constants
+LongRuns checked 39 constants
+ExcessWait checked 9 constants
+WaitSeries checked 9 constants
+WaitControl checked 6 constants
+LocalToll checked 19 constants
+ColumnsLocal checked 22 constants
+WindowFuel checked 15 constants
+LatePeak checked 13 constants
+EarlyPeak checked 8 constants
+ScanWindow checked 11 constants
+WindowMean checked 6 constants
+PeakWindow checked 18 constants
+PeakTail checked 5 constants
+SpatialWindow checked 4 constants
+ScaleDistance checked 9 constants
+JointDecay checked 12 constants
+DistanceSum checked 12 constants
+ListWindows checked 7 constants
+ColumnBudget checked 6 constants
+ContrastStep checked 16 constants
+ContrastMax checked 21 constants
+SiblingWeight checked 31 constants
+SiblingArc checked 14 constants
+SiblingCost checked 16 constants
+DyadicTree checked 23 constants
+SlopeMaximum checked 9 constants
+FineLevels checked 8 constants
+LevelEstimate checked 2 constants
+ChainGap checked 6 constants
+SharpStationary checked 8 constants
+Exact checked 5 constants
+Total local declarations 2509
+'RingGap.nearRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.secondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.exists_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Small.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Block.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Arc.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Lift.jump_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.rootSquare_of_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.root_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.exact_iff_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.invariant_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.invariant_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Valley.coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.raw_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.cut_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.all_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.activation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.low_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.edge_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Fit.slopeGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Sharp.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Sharp.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.Sharp.chain_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.sharpStationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.ringExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.exactSecondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingGap.problem9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
