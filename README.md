@@ -11,9 +11,9 @@ Each arriving job picks two neighbours on a ring and goes to the one with less w
 [Obinna Okechukwu, 5 October 2026, Problem 9.1, p. 26](https://arxiv.org/pdf/2609.38726v2#page=26) asks for the expected gap from equal loads at all deterministic times and under every invariant law. The two answers are yes. Theorem 1 gives the stronger second-moment estimate
 
 $$
-\max\left\{\sup_{k\ge0}\mathbb E_0[G(X^{[k]})^2],\
-\sup_{t\ge0}\mathbb E_0[G(X_t)^2],\
-\mathbb E_\pi[G^2]\right\}\le Cn .
+\max\left\lbrace\sup_{k\ge0}\mathbb E_0[G(X^{[k]})^2],
+\sup_{t\ge0}\mathbb E_0[G(X_t)^2],
+\mathbb E_\pi[G^2]\right\rbrace\le Cn .
 $$
 
 Here $n\ge3$, $C$ is absolute and $G$ is the maximum load minus the minimum. Each round independently selects a uniform edge and adds one to its less loaded endpoint, using a fair coin on ties. The first term concerns exactly $k$ jobs. In the second, each edge has an independent Poisson clock of rate one. The last term uses the unique invariant probability after identifying profiles that differ by a common shift.
